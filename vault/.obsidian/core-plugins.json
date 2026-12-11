@@ -15,5 +15,18 @@
   "outline": true,
   "word-count": true,
   "file-recovery": true,
-  "bookmarks": true
+  "bookmarks": true,
+  "canvas": true,
+  "footnotes": false,
+  "slash-command": false,
+  "editor-status": true,
+  "zk-prefixer": false,
+  "random-note": false,
+  "slides": false,
+  "audio-recorder": false,
+  "workspaces": false,
+  "publish": false,
+  "sync": true,
+  "bases": true,
+  "webviewer": false
 }

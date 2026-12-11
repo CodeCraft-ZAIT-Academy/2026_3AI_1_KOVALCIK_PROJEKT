@@ -1,3 +1,156 @@
-<header>
-  <h1>ComfyUI workflows</h1>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>ComfyUI workflows</h1>
+    </a>
+    <nav>
+      @for (item of nav; track item.href) {
+        <a [href]="item.href">{{ item.label }}</a>
+      }
+    </nav>
+    <a class="btn btn-primary" href="#pricing">Buy now</a>
+  </div>
 </header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-text">
+      <span class="badge">New · placeholder release note</span>
+      <h2 class="hero-title">Big headline<br />about your <span class="accent">workflow</span>.</h2>
+      <p class="lead">One or two sentences explaining what the workflow does and who it is for.</p>
+      <ul class="checklist">
+        @for (point of heroPoints; track point) {
+          <li>{{ point }}</li>
+        }
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="#pricing">Buy now</a>
+        <a class="btn btn-ghost" href="#steps">How it works</a>
+      </div>
+      <p class="muted small">★ rating placeholder · secure checkout · instant download</p>
+    </div>
+    <div class="placeholder hero-visual">Hero visual (node graph / preview)</div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="showcase" class="section container">
+    <p class="eyebrow">Showcase</p>
+    <h2 class="section-title">Example outputs.</h2>
+    <p class="lead center">Subtitle about the results people get.</p>
+    <div class="grid grid-6">
+      @for (item of showcase; track item) {
+        <div class="placeholder card-tall">Output {{ item }}</div>
+      }
+    </div>
+  </section>
+
+  <!-- STACK STRIP -->
+  <section class="strip">
+    <div class="container strip-inner">
+      <p class="eyebrow">Built with</p>
+      <ul class="stack">
+        @for (tool of stack; track tool) {
+          <li>{{ tool }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section container compare">
+    <div class="panel">
+      <span class="tag">Without</span>
+      <h3>Problem headline.</h3>
+      <ul class="list-x">
+        @for (item of before; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div class="compare-arrow" aria-hidden="true">→</div>
+    <div class="panel panel-light">
+      <span class="tag tag-light">With this workflow</span>
+      <h3>Solution headline.</h3>
+      <ul class="checklist">
+        @for (item of after; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps" class="section container">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">Three simple steps.</h2>
+    <ol class="grid grid-3 steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="panel">
+          <span class="step-num">0{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p class="muted">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section container">
+    <p class="eyebrow">Features</p>
+    <h2 class="section-title">What's included.</h2>
+    <div class="grid grid-3">
+      @for (f of features; track f) {
+        <article class="panel">
+          <div class="placeholder icon">icon</div>
+          <h3>Feature {{ f }}</h3>
+          <p class="muted">Short feature description.</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section container">
+    <p class="eyebrow">Reviews</p>
+    <h2 class="section-title">What creators say.</h2>
+    <div class="grid grid-3">
+      @for (r of reviews; track r) {
+        <blockquote class="panel">
+          <p>"Placeholder review text."</p>
+          <footer class="muted small">— Name {{ r }}</footer>
+        </blockquote>
+      }
+    </div>
+  </section>
+
+  <!-- PRICING / CTA -->
+  <section id="pricing" class="section container">
+    <div class="panel cta">
+      <h2 class="section-title">Get the workflow.</h2>
+      <p class="price">€00</p>
+      <p class="muted">One-time payment placeholder.</p>
+      <a class="btn btn-primary" href="#">Buy now</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="section-title">Questions.</h2>
+    @for (item of faq; track item.q) {
+      <details class="panel faq-item">
+        <summary>{{ item.q }}</summary>
+        <p class="muted">{{ item.a }}</p>
+      </details>
+    }
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="muted small">© {{ year }} ComfyUI workflows</span>
+    <span class="muted small">Contact · Terms · Privacy</span>
+  </div>
+</footer>

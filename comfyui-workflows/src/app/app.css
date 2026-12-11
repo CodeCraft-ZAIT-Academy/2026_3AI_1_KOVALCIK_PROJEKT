@@ -1,8 +1,4 @@
-header {
-  padding: 1rem 1.5rem;
-}
-
-h1 {
-  font-size: 1.75rem;
-  font-weight: 600;
+/* Page-specific styles live in src/styles.css (keeps component budget small). */
+:host {
+  display: block;
 }
